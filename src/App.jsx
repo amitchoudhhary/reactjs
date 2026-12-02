@@ -8,8 +8,16 @@ import Card1 from "./component/Card1"
 import "./App.css"
 import NavBar from "./component/NavBar"
 import FetchData from "./component/FetchData"
+import Uncontrolled from "./component/Uncontrolled"
+import Controlled from "./component/Controlled"
+import { createContext } from "react"
+import X from "./component/X"
+export const userContext = createContext()
 function App(){
   return(<div>
+    <userContext.Provider value={"heloooo"}>
+      <X></X>
+    </userContext.Provider>
     {/* <Nav name="amit" age="21" ></Nav>
     <Home></Home>
     {/* //number, string, array, object, array of objecct, boolean, json */}
@@ -20,7 +28,9 @@ function App(){
     {/* <Counter> </Counter> */}
     {/* <Card1></Card1> */}
     {/* <NavBar></NavBar> */}
-    <FetchData></FetchData>
+    {/* <FetchData></FetchData> */}
+    {/* <Uncontrolled></Uncontrolled> */}
+    {/* <Controlled></Controlled> */}
   </div>
 )}
 export default App
