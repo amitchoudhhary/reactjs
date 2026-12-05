@@ -1,8 +1,13 @@
 import Nav from "./component/Nav"
 import Home from "./component/Home"
+import About from "./component/About"
+import Contact from "./component/Contact"
+import Service from "./component/Service"
+import Login from "./component/Login"
+import Signup from "./component/Signup"
 import Footer from "./component/Footer"
 import Props from "./component/Props"
-import A from "./component/a"
+import A from "./component/A"
 import Counter from "./component/Counter"
 import Card1 from "./component/Card1"
 import "./App.css"
@@ -13,11 +18,23 @@ import Controlled from "./component/Controlled"
 import { createContext } from "react"
 import X from "./component/X"
 export const userContext = createContext()
-function App(){
-  return(<div>
-    <userContext.Provider value={"heloooo"}>
+import { BrowserRouter, Route, Routes } from "react-router-dom"
+function App() {
+  return (<div>
+    <BrowserRouter>
+    <NavBar></NavBar>
+    <Routes>
+      <Route path="/" element={<Home></Home>}></Route>
+      <Route path="/about" element={<About></About>}></Route>
+      <Route path="/contact" element={<Contact></Contact>}></Route>
+      <Route path="/service" element={<Service></Service>}></Route>
+      <Route path="/login" element={<Login></Login>}></Route>
+      <Route path="/signup" element={<Signup></Signup>}></Route>
+    </Routes>
+    </BrowserRouter>
+    {/* <userContext.Provider value={"heloooo"}>
       <X></X>
-    </userContext.Provider>
+    </userContext.Provider> */}
     {/* <Nav name="amit" age="21" ></Nav>
     <Home></Home>
     {/* //number, string, array, object, array of objecct, boolean, json */}
@@ -32,5 +49,6 @@ function App(){
     {/* <Uncontrolled></Uncontrolled> */}
     {/* <Controlled></Controlled> */}
   </div>
-)}
+  )
+}
 export default App
